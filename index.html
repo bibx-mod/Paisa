@@ -70,7 +70,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:4px}
     <div class="pulse"></div><div class="pulse b"></div>
     <div class="core">
       <small>तपाईंको कोड</small>
-      <div class="code" id="code">K56LAJT6</div>
+      <div class="code" id="code">YCCB75HN</div>
       <button class="btn" id="cp" type="button">कोड कपी गर्नुहोस्</button>
     </div>
   </div>
@@ -92,9 +92,14 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:4px}
 const b=document.getElementById('cp'),c=document.getElementById('code').textContent.trim(),t=document.getElementById('t');
 function done(){b.classList.add('ok');b.textContent='कपी भयो';t.classList.add('on');
 setTimeout(()=>{b.classList.remove('ok');b.textContent='कोड कपी गर्नुहोस्';t.classList.remove('on')},2000)}
-function fb(){const a=document.createElement('textarea');a.value=c;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}
+function fb(){let ok=false;try{const a=document.createElement('textarea');a.value=c;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,99999);ok=document.execCommand('copy');a.remove()}catch(e){}
+if(ok){done();return}
+const el=document.getElementById('code');try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}catch(e){}
+if(ok){done();return}
+t.textContent='कोड सेलेक्ट भयो – “Copy” थिच्नुहोस्';t.classList.add('on');setTimeout(()=>{t.classList.remove('on');t.textContent='कोड कपी भयो!'},3500)}
 b.addEventListener('click',()=>{
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(c).then(done,fb)}else fb()});
+ let p;try{p=navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}
+ if(p&&p.then)p.then(done,fb);else fb()});
 </script>
 </body>
 </html>
